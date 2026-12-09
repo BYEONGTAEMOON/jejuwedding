@@ -2,7 +2,7 @@
 // Shared by the public page, the admin editors, and the server actions.
 // Every section is stored per region (see lib/regions.ts).
 
-import { DEFAULT_REGION, regionInfo, type RegionId } from './regions';
+import type { RegionId } from './regions';
 
 // `desc` is the perk line under the name, e.g. "리조트 런치&디너 · 풀빌라 4박 무료 업그레이드".
 export type PartnerItem = { name: string; image: string; desc: string };
@@ -75,96 +75,35 @@ const r = (name: string, image: string, desc: string): PartnerItem => ({
 
 export const DEFAULT_CONTENT: SiteContent = {
     event: {
-        brand: 'BANHANATOUR',
-        eyebrow: 'BANHANATOUR HONEYMOON FAIR · VOL.2026',
-        titleLine1: '대구 신혼여행',
-        titleAccent: '허니문',
-        titleRest: '박람회',
-        subtitle: '상상 그 이상, 오로지 반하나투어 박람회에서만 받을 수 있는 혜택.\n허니문 10년 이상의 전문가가 여행을 도와드립니다.',
-        dateMain: '1.9 (토) – 1.10 (일)',
+        brand: '제주웨딩박람회',
+        eyebrow: '27~28년 최대규모',
+        titleLine1: 'JEJU WEDDING FAIR',
+        titleAccent: '제주',
+        titleRest: '웨딩박람회',
+        subtitle: '스드메부터 웨딩홀 · 허니문 · 예물 · 혼수까지,\n제주 결혼준비를 한자리에서 비교하고 혜택까지 챙기세요.',
+        dateMain: '12.19 (토) – 12.20 (일)',
         dateSub: '',
     },
-    hero: { image: '', alt: '대구 허니문박람회 – 수상 방갈로와 야자수가 보이는 리조트 수영장' },
-    // Sample reviews: replace them with real ones from the admin before launch.
-    reviews: [
-        {
-            text: '같은 리조트, 같은 일정으로 다른 박람회 견적과 비교해 봤는데',
-            bold: '반하나투어가 20만 원 더 저렴했어요!',
-            author: '김서연 · 박준호 — 발리 허니문',
-            image: '',
-        },
-        {
-            text: '여행지를 하나도 정하지 못하고 갔는데 예산이랑 취향을 듣고 딱 맞는 곳을 골라 주셨어요.',
-            bold: '막막했던 신혼여행 준비가 한 번에 끝났습니다.',
-            author: '이지은 · 최현우 — 코사무이 허니문',
-            image: '',
-        },
-        {
-            text: '단독 차량에 단독 가이드라 다른 일행 신경 쓸 일 없이 둘만 오롯이 즐겼어요.',
-            bold: '스냅 사진도 인생샷으로 남았습니다.',
-            author: '박소영 · 김민재 — 발리 허니문',
-            image: '',
-        },
-        {
-            text: '유럽 일정이 복잡해서 걱정했는데 나라별로 동선을 꼼꼼하게 짜 주셨어요.',
-            bold: '융프라우 등정권까지 챙겨 주셔서 감동이었어요.',
-            author: '정유진 · 이동현 — 서유럽 허니문',
-            image: '',
-        },
-        {
-            text: '계약을 강요하지 않고 저희 상황에 맞는 리조트를 추천해 주셔서 편하게 상담받았어요.',
-            bold: '여러 견적을 비교하고 결정할 수 있다는 점이 가장 만족스러웠습니다.',
-            author: '최다은 · 이승현 — 코사무이 허니문',
-            image: '',
-        },
-        {
-            text: '현지에서 비행기 일정이 바뀌었는데 바로 연락이 닿아서 금방 해결해 주셨어요.',
-            bold: '1:1 밀착 케어가 뭔지 제대로 느꼈습니다.',
-            author: '한지민 · 김도윤 — 발리 허니문',
-            image: '',
-        },
-        {
-            text: '풀빌라 무료 업그레이드에 플로팅 조식까지 포함이라 같은 예산으로 훨씬 좋게 다녀왔어요.',
-            bold: '생각보다 합리적인 비용으로 꿈꾸던 허니문을 다녀왔습니다.',
-            author: '오하늘 · 박지훈 — 코사무이 허니문',
-            image: '',
-        },
-        {
-            text: '둘 다 직장인이라 알아볼 시간이 부족했는데 박람회 한 번 방문으로 리조트 비교까지 끝냈어요.',
-            bold: '시간도 아끼고 견적도 아꼈습니다.',
-            author: '서예린 · 정민수 — 동유럽 허니문',
-            image: '',
-        },
-        {
-            text: '맛집이랑 관광지까지 하나하나 알려 주셔서 현지에서 헤맬 일이 없었어요.',
-            bold: '말씀만 하면 다 맞춰 주신다는 게 진짜였어요.',
-            author: '강수빈 · 이재훈 — 스페인 허니문',
-            image: '',
-        },
-        {
-            text: '처음에는 구경만 하려고 방문했는데 상담이 정말 알찼어요. 궁금했던 부분도 꼼꼼하게 설명해 주시고 저희에게 맞는 특전까지 안내해 주셔서',
-            bold: '주변 예비부부에게도 추천하고 싶어요!',
-            author: '윤채원 · 김태민 — 발리 허니문',
-            image: '',
-        },
-    ],
+    hero: { image: '', alt: '제주웨딩박람회가 열리는 제주 샬롬호텔 전경' },
+    // Shown on the page only once real reviews are added from the admin.
+    reviews: [],
     seats: { total: 100, left: 23 },
     location: {
-        placeName: '대구 신세계백화점',
-        placeAddress: '대구 동구 동부로 149 신세계백화점 7층',
-        address1: '대구 동구 동부로 149',
-        address2: '신세계백화점 7층',
+        placeName: '제주 샬롬호텔',
+        placeAddress: '제주 제주시 동광로 34 샬롬호텔',
+        address1: '제주 제주시 동광로 34',
+        address2: '샬롬호텔 제주',
         addressNote: '',
         phone: '010.8827.0696',
-        hours: '오전 11:00 ~ 오후 8:00',
+        hours: '',
         notice: '',
-        mapQuery: '대구 동구 동부로 149 신세계백화점',
+        mapQuery: '제주 제주시 동광로 34',
         naverUrl: '',
-        tmapUrl: 'https://tmap.life',
+        tmapUrl: '',
     },
     form: {
-        weddingMonths: ['2026년 하반기', '2027년 상반기', '2027년 하반기', '미정'],
-        visitDays: ['1/9(토)', '1/10(일)'],
+        weddingMonths: ['2027년 상반기', '2027년 하반기', '2028년 상반기', '2028년 하반기', '미정'],
+        visitDays: ['12/19(토)', '12/20(일)'],
     },
     ticker: {
         enabled: true,
@@ -175,7 +114,7 @@ export const DEFAULT_CONTENT: SiteContent = {
             { name: '박O민', phone4: '3318', ago: '방금 전' },
         ],
     },
-    // Honeymoon-only resorts by destination, recommended PICKs first; every region starts with the same list.
+    // Honeymoon resorts by destination (허니문 section), recommended PICKs first.
     partners: [
         {
             id: 'bali',
@@ -246,67 +185,8 @@ export const DEFAULT_CONTENT: SiteContent = {
     ],
 };
 
-// Each region's own fair: title, dates, venue and visit-day choices. Everything else
-// starts from the Daegu content.
-const REGION_FAIRS: Partial<
-    Record<
-        RegionId,
-        {
-            event: Partial<SiteContent['event']>;
-            location: Partial<SiteContent['location']>;
-            visitDays: string[];
-        }
-    >
-> = {
-    ulsan: {
-        event: { titleLine1: '울산 신선도원', dateMain: '12.12 (토) – 12.13 (일)' },
-        location: {
-            placeName: '울산 신선도원몰',
-            placeAddress: '울산 북구 진장17길 10 신선도원몰 본관 1층 반하나투어',
-            address1: '울산 북구 진장17길 10',
-            address2: '신선도원몰 본관 1층 반하나투어',
-            mapQuery: '울산 북구 진장17길 10',
-        },
-        visitDays: ['12/12(토)', '12/13(일)'],
-    },
-    pohang: {
-        event: { titleLine1: '포항 신혼여행', dateMain: '12.19 (토) – 12.20 (일)' },
-        location: {
-            placeName: '롯데백화점 포항점',
-            placeAddress: '포항시 북구 학산로 62 롯데백화점',
-            address1: '포항시 북구 학산로 62',
-            address2: '롯데백화점 포항점',
-            mapQuery: '포항시 북구 학산로 62 롯데백화점',
-        },
-        visitDays: ['12/19(토)', '12/20(일)'],
-    },
-};
-
-// Other regions start from the Daegu content with their own fair details; a region
-// without them shows "추후 안내" until filled in from the admin.
-export function defaultContent(region: RegionId): SiteContent {
-    if (region === DEFAULT_REGION) return DEFAULT_CONTENT;
-    const { label } = regionInfo(region);
-    const fair = REGION_FAIRS[region];
-    return {
-        ...DEFAULT_CONTENT,
-        event: fair
-            ? { ...DEFAULT_CONTENT.event, ...fair.event }
-            : { ...DEFAULT_CONTENT.event, titleLine1: label, dateMain: '일정 추후 안내' },
-        hero: { ...DEFAULT_CONTENT.hero, alt: `${label} 허니문박람회 – 수상 방갈로와 야자수가 보이는 리조트 수영장` },
-        location: fair
-            ? { ...DEFAULT_CONTENT.location, ...fair.location }
-            : {
-                  ...DEFAULT_CONTENT.location,
-                  placeName: `${label} 박람회장 (추후 안내)`,
-                  placeAddress: '',
-                  address1: `${label} (주소 추후 안내)`,
-                  address2: '',
-                  mapQuery: label,
-              },
-        form: fair ? { ...DEFAULT_CONTENT.form, visitDays: fair.visitDays } : DEFAULT_CONTENT.form,
-    };
-}
+// Every region starts from the same defaults (there is one, 제주).
+export const defaultContent: (region: RegionId) => SiteContent = () => DEFAULT_CONTENT;
 
 export const tickerText = (e: TickerEntry) =>
     `${e.name}님 010-****-${e.phone4} · ${e.ago} 신청 완료`;

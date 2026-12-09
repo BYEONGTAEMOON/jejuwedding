@@ -1,32 +1,42 @@
-# 반하나투어(BANHANATOUR) 허니문 박람회 랜딩 페이지
+# 제주웨딩박람회 랜딩 페이지 (jejuwedding.app)
 
 Next.js 16 랜딩 페이지와 `/admin` 관리자 페이지입니다. 데이터는 Postgres(Prisma Postgres)와 Vercel Blob에 저장하고 Vercel에 배포합니다.
 
-## 지역별 페이지
+## 페이지
 
-| 지역 | 주소 |
+| 페이지 | 주소 |
 | --- | --- |
-| 전체 지역 안내 (메인) | `/` |
-| 대구 | `/daegu` |
-| 울산 | `/ulsan` |
-| 포항 | `/pohang` |
+| 제주웨딩박람회 (사이트 전체) | `/` |
+| 관리자 | `/admin` |
 
-관리자 왼쪽의 **지역별 페이지 관리**에서 지역을 고르면, 아래 메뉴가 모두 그 지역의 내용을 편집합니다. 신청 명단은 모든 지역이 한곳에 모이고 지역으로 필터링할 수 있습니다. 지역을 추가하려면 `lib/regions.ts`에 한 줄을 넣으면 됩니다.
+예전 허니문박람회 주소(`/daegu`, `/ulsan`, `/pohang`, `/schedule`)와 `/jeju`는 `/`로 영구 이동(308)합니다. 예전 지역으로 들어온 신청은 신청 명단에 그대로 남아 있고 지역 필터에서 "(이전 허니문박람회)"로 고를 수 있습니다.
 
 ## 관리자에서 바꿀 수 있는 것
 
 | 메뉴 | 내용 |
 | --- | --- |
-| 신청 명단 | 사전예약 신청 목록 검색, 상태(신규/연락완료/방문완료/취소), 메모, 삭제, CSV 다운로드, 번호 차단(차단된 번호의 신청은 저장되지 않음) |
-| 박람회 정보 | 상단 로고 글자, 첫 화면 제목·소개 문구, 박람회 날짜 |
-| 메인 이미지 · 후기 | 첫 화면 사진, 후기 슬라이드 |
-| 한정 인원 · 잔여석 | "이번 주 N팀 한정", 잔여석 |
-| 단독 특전 리조트 | 여행지(발리·코사무이·유럽 등) 이름과 개수, 리조트·코스 이름, 특전 문구, 사진 업로드, 순서 변경 |
-| 오시는 길 · 지도 | 장소명, 주소, 문의 전화, 영업시간, 안내 문구, 지도 검색어, 네이버/TMAP 링크 |
-| 신청폼 옵션 | 결혼 예정월, 방문 희망일 선택지 |
+| 신청 명단 | 참가신청 목록 검색, 상태(신규/연락완료/방문완료/취소), 메모, 삭제, CSV 다운로드, 번호 차단(차단된 번호의 신청은 저장되지 않음) |
+| 박람회 정보 | 상단 로고 글자, 첫 화면 문구·제목, 박람회 날짜·운영 시간 |
+| 메인 이미지 · 후기 | 첫 화면 사진, 후기 슬라이드 (후기가 하나 이상 있을 때만 페이지에 보입니다) |
+| 한정 인원 · 잔여석 | "N팀 한정", 잔여석 |
+| 허니문 리조트 | 허니문 섹션의 여행지별 리조트 이름·특전·사진, 순서 변경 |
+| 오시는 길 · 지도 | 장소명, 주소, 문의 전화, 운영시간, 안내 문구, 지도 검색어, 네이버/TMAP 링크 |
+| 신청폼 옵션 | 결혼 예정 시기, 방문 희망일 선택지 |
 | 상단 신청 알림 | 알림 띠 표시 여부, 문구 목록 수정, 랜덤 생성 |
 
-저장하면 사이트에 바로 반영됩니다.
+저장하면 사이트에 바로 반영되고, 검색 제목·설명·FAQ의 날짜와 장소도 함께 바뀝니다. 혜택·사은품·웨딩홀 목록 같은 고정 문구는 `app/_content.ts`에서 고칩니다.
+
+## jejuwedding.app 도메인 연결
+
+1. **Vercel → Project → Settings → Domains**에서 `jejuwedding.app`과 `www.jejuwedding.app`을 추가하고, `www`는 `jejuwedding.app`으로 리디렉션하도록 고릅니다.
+2. 도메인을 산 곳의 DNS에 Vercel이 안내하는 레코드를 넣습니다 (보통 `@` A `76.76.21.21`, `www` CNAME `cname.vercel-dns.com`). `.app`은 HTTPS만 열리는데, 인증서는 Vercel이 자동으로 발급합니다.
+3. 예전 `*.vercel.app` 주소도 `jejuwedding.app`으로 리디렉션해 두면 같은 페이지가 두 주소로 색인되지 않습니다 (Domains에서 해당 도메인 Edit → Redirect to).
+4. 환경변수 `NEXT_PUBLIC_SITE_URL=https://jejuwedding.app`을 넣고 **다시 배포**합니다. canonical, sitemap, RSS, 공유 이미지 주소가 새 도메인으로 바뀝니다.
+5. 검색·광고 도구에 새 도메인을 등록합니다.
+   - 네이버 서치어드바이저: 사이트 추가 → HTML 태그 인증 코드를 `app/layout.tsx`의 `naver-site-verification` 목록에 넣고 배포 → 소유 확인 → `https://jejuwedding.app/sitemap.xml`, `https://jejuwedding.app/rss.xml` 제출
+   - Google Search Console: 도메인 속성으로 추가(DNS TXT 인증) → sitemap 제출
+   - 메타 비즈니스: 도메인 인증 코드가 새로 나오면 `facebook-domain-verification` 값을 바꿉니다. 신청 완료 주소가 `/?rsvp=done`으로 바뀌었으니 URL 기반 맞춤 전환도 이 주소로 고칩니다.
+   - Resend로 알림 메일을 보낸다면 새 도메인을 인증하고 `NOTIFY_FROM`을 그 도메인 주소로 바꿀 수 있습니다.
 
 ## 로컬 저장 모드 (DB 없이)
 
@@ -67,9 +77,9 @@ DB에 아직 저장된 값이 없는 항목은 코드에 있는 기본값(`lib/s
 
 ## 메타 광고 추적
 
-- 픽셀: 모든 공개 페이지 PageView, 지역 페이지 ViewContent, 신청 완료 시 주소가 `/<지역>?rsvp=done`으로 바뀌고 PageView + Lead(고급 매칭 포함)
+- 픽셀: 모든 공개 페이지 PageView, `/` ViewContent(`content_category: wedding_fair`), 신청 완료 시 주소가 `/?rsvp=done`으로 바뀌고 PageView + Lead(고급 매칭 포함)
 - 전환 API: 신청이 저장되면 서버도 같은 이벤트 ID로 Lead를 보냅니다(메타가 중복 제거). Vercel 환경변수 `META_CAPI_TOKEN`이 있어야 동작합니다.
-- 광고 출처: 광고 주소의 `utm_*`, `fbclid`, `gclid`를 30일간 기억했다가 신청과 함께 저장합니다. 관리자 신청 명단의 "유입" 칸과 CSV에 나옵니다. 
+- 광고 출처: 광고 주소의 `utm_*`, `fbclid`, `gclid`를 30일간 기억했다가 신청과 함께 저장합니다. 관리자 신청 명단의 "유입" 칸과 CSV에 나옵니다.
 
 ## 개발
 
@@ -81,10 +91,10 @@ npm run lint
 
 ## 구조
 
-- `app/page.tsx`: 메인. 세 지역(대구·울산·포항) 박람회를 날짜순 카드로 보여주고 각 지역 페이지로 연결합니다.
-- `app/[region]/page.tsx`, `app/_components/landing.tsx`: 지역별 랜딩 페이지. 관리자 편집 항목은 `lib/content.ts`의 `getSiteContent()`에서 읽습니다(캐시, 저장 시 즉시 갱신).
-- `app/_content.ts`: 코드로만 관리하는 고정 문구(혜택, 안전한 여행사 카드, 약속, FAQ 등)
-- `app/actions.ts`: 사전예약 접수
+- `app/page.tsx`, `app/_components/landing.tsx`: 사이트의 유일한 공개 페이지. 관리자 편집 항목은 `lib/content.ts`의 `getSiteContent()`에서 읽습니다(캐시, 저장 시 즉시 갱신).
+- `app/_content.ts`: 코드로만 관리하는 고정 문구(품격, 사은품, 프리미엄 혜택, 웨딩홀, 허니문, 예물·예복·한복·가전, FAQ 등)
+- `lib/seo.ts`: 검색 제목·설명·키워드("제주웨딩박람회"), canonical 도메인, JSON-LD(Event·FAQPage·WebSite)
+- `app/actions.ts`: 참가신청 접수
 - `app/admin/`: 관리자 화면과 Server Actions
-- `lib/`: 데이터 형식·기본값, DB 연결(`lib/db.ts`), 로그인 세션
+- `lib/`: 데이터 형식·기본값(`lib/site-content.ts`), DB 연결(`lib/db.ts`), 로그인 세션. 지역 구조(`lib/regions.ts`)는 남겨 두어 저장된 키가 `jeju:<섹션>`입니다.
 - `proxy.ts`: 로그인하지 않은 `/admin` 접근을 로그인 페이지로 보냄

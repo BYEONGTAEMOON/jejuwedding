@@ -19,12 +19,12 @@ export function EventEditor({ region, initial }: { region: string; initial: Even
             <div className="flex flex-col gap-5">
                 <Card title="첫 화면 제목">
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <TextField label="상단 로고 글자" value={ev.brand} onChange={set('brand')} placeholder="예: BANHANATOUR" />
-                        <TextField label="제목 위 작은 영문" value={ev.eyebrow} onChange={set('eyebrow')} />
-                        <TextField label="제목 1줄" value={ev.titleLine1} onChange={set('titleLine1')} placeholder="예: 대구" />
+                        <TextField label="상단 로고 글자" value={ev.brand} onChange={set('brand')} placeholder="예: 제주웨딩박람회" />
+                        <TextField label="제목 첫 줄" value={ev.eyebrow} onChange={set('eyebrow')} placeholder="예: 27~28년 최대규모" />
+                        <TextField label="제목 위 영문" value={ev.titleLine1} onChange={set('titleLine1')} placeholder="예: JEJU WEDDING FAIR" />
                         <div className="grid grid-cols-2 gap-3">
-                            <TextField label="제목 2줄 (강조색)" value={ev.titleAccent} onChange={set('titleAccent')} />
-                            <TextField label="제목 2줄 (나머지)" value={ev.titleRest} onChange={set('titleRest')} />
+                            <TextField label="제목 (강조색)" value={ev.titleAccent} onChange={set('titleAccent')} />
+                            <TextField label="제목 (이어서)" value={ev.titleRest} onChange={set('titleRest')} />
                         </div>
                     </div>
                     <div className="mt-4">
@@ -45,11 +45,10 @@ export function EventEditor({ region, initial }: { region: string; initial: Even
                 <Card title="미리보기">
                     <div className="flex flex-col gap-2">
                         <div className="text-sm font-semibold tracking-[.18em] text-primary">{ev.brand}</div>
-                        <div className="text-[11px] tracking-[.32em] text-mauve">{ev.eyebrow}</div>
-                        <div className="text-3xl leading-[1.2] font-bold">
-                            {ev.titleLine1}
-                            <br />
-                            <span className="text-primary">{ev.titleAccent}</span> {ev.titleRest}
+                        <div className="text-[11px] tracking-[.32em] text-mauve">{ev.titleLine1}</div>
+                        <div className="text-3xl leading-[1.1] font-bold">
+                            {ev.eyebrow && <span className="block">{ev.eyebrow}</span>}
+                            <span className="text-primary-dark">{ev.titleAccent}</span> {ev.titleRest}
                         </div>
                         <p className="m-0 text-sm whitespace-pre-line text-body">{ev.subtitle}</p>
                         <p className="m-0 text-sm">

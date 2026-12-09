@@ -1,5 +1,5 @@
 import 'server-only';
-import { isRegion, regionInfo } from './regions';
+import { regionLabel } from './regions';
 import { formatKst } from './reservations';
 import type { NewReservation } from './reservations-db';
 
@@ -21,7 +21,7 @@ export async function notifyNewReservation(r: NewReservation): Promise<NotifyRes
         return { ok: false, error: 'RESEND_API_KEY 또는 NOTIFY_EMAIL 환경변수가 없습니다. Vercel에 넣은 뒤 다시 배포(Redeploy)했는지 확인하세요.' };
     }
 
-    const region = isRegion(r.region) ? regionInfo(r.region).label : r.region;
+    const region = regionLabel(r.region);
     // Vercel sets this to the production domain when system environment variables are exposed.
     const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
     const rows: [string, string][] = [
@@ -36,7 +36,7 @@ export async function notifyNewReservation(r: NewReservation): Promise<NotifyRes
 
     const html = `
 <div style="font-family:sans-serif;font-size:15px;color:#2b2326">
-  <h2 style="margin:0 0 16px;font-size:18px">${escapeHtml(region)} 허니문 박람회 새 사전예약</h2>
+  <h2 style="margin:0 0 16px;font-size:18px">${escapeHtml(region)}웨딩박람회 새 참가신청</h2>
   <table style="border-collapse:collapse">
     ${rows
         .map(
@@ -53,9 +53,9 @@ export async function notifyNewReservation(r: NewReservation): Promise<NotifyRes
             method: 'POST',
             headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                from: process.env.NOTIFY_FROM || '반하나투어 허니문 박람회 <onboarding@resend.dev>',
+                from: process.env.NOTIFY_FROM || '제주웨딩박람회 <onboarding@resend.dev>',
                 to,
-                subject: `[반하나투어] ${region} 새 사전예약 · ${r.name} (${r.visit_day})`,
+                subject: `[제주웨딩박람회] 새 참가신청 · ${r.name} (${r.visit_day})`,
                 html,
                 text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
             }),

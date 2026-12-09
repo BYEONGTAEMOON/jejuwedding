@@ -9,7 +9,7 @@ const SECTIONS = [
     { slug: 'seats', label: '한정 인원 · 잔여석' },
     { slug: 'hero', label: '메인 이미지' },
     { slug: 'reviews', label: '후기' },
-    { slug: 'partners', label: '단독 특전 리조트' },
+    { slug: 'partners', label: '허니문 리조트' },
     { slug: 'location', label: '오시는 길 · 지도' },
     { slug: 'form', label: '신청폼 옵션' },
     { slug: 'ticker', label: '상단 신청 알림' },
@@ -31,11 +31,11 @@ export function Sidebar({ logout }: { logout: () => Promise<void> }) {
     return (
         <aside className="flex flex-none flex-col gap-4 border-b border-line bg-paper px-4 py-4 md:sticky md:top-0 md:h-screen md:w-56 md:overflow-y-auto md:border-r md:border-b-0 md:py-6">
             <div className="flex items-center justify-between md:flex-col md:items-start md:gap-1">
-                <Link href="/admin" className="text-base font-semibold tracking-[.18em] text-primary">
-                    BANHANATOUR ADMIN
+                <Link href="/admin" className="text-base font-extrabold text-ink">
+                    <span className="text-primary">제주</span>웨딩박람회 관리자
                 </Link>
                 <a href={regionPath(region)} target="_blank" rel="noopener noreferrer" className="text-xs text-muted underline">
-                    {REGIONS.find((r) => r.id === region)!.label} 페이지 보기 ↗
+                    사이트 보기 ↗
                 </a>
             </div>
 
@@ -47,6 +47,8 @@ export function Sidebar({ logout }: { logout: () => Promise<void> }) {
             </nav>
 
             <div className="flex flex-col gap-2">
+                {/* Only needed again if another fair is added to lib/regions.ts. */}
+                {REGIONS.length > 1 && (
                 <label className="flex flex-col gap-1 text-xs font-semibold text-muted">
                     지역별 페이지 관리
                     <select
@@ -61,6 +63,7 @@ export function Sidebar({ logout }: { logout: () => Promise<void> }) {
                         ))}
                     </select>
                 </label>
+                )}
                 <nav className="flex gap-1 overflow-x-auto md:flex-col">
                     {SECTIONS.map((s) => (
                         <Link key={s.slug} href={`/admin/${region}/${s.slug}`} className={linkClass(section === s.slug)}>

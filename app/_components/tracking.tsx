@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { useEffect, useRef } from 'react';
 import { matchingFields } from '@/lib/meta-matching';
-import { isRegion } from '@/lib/regions';
+import { DEFAULT_REGION } from '@/lib/regions';
 import { sanitizeSource, SOURCE_KEYS, type ReservationSource } from '@/lib/reservations';
 import { GA_ID, GTM_ID, META_PIXEL_ID } from '@/lib/tracking-ids';
 
@@ -20,7 +20,7 @@ declare global {
     }
 }
 
-// Query flag on the completion URL (e.g. /daegu?rsvp=done), used by URL-based ad conversions.
+// Query flag on the completion URL (/?rsvp=done), used by URL-based ad conversions.
 export const RSVP_DONE_PARAM = 'rsvp';
 
 const setRsvpDone = (done: boolean) => {
@@ -39,7 +39,7 @@ export function clearRsvpDone() {
 
 // The ad that brought the visitor (last click wins), kept for 30 days so it still
 // applies when they come back to book later.
-const SOURCE_STORAGE_KEY = 'banhana_source';
+const SOURCE_STORAGE_KEY = 'jejuwedding_source';
 const SOURCE_DAYS = 30;
 
 function captureSource() {
@@ -69,15 +69,13 @@ export function storedSource(): ReservationSource {
 export const newEventId = () =>
     typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-// A region page view ("/daegu" …), reported as ViewContent for retargeting audiences.
-const regionOf = (pathname: string) => {
-    const slug = pathname.slice(1);
-    return isRegion(slug) ? slug : null;
-};
+// A view of the fair page ("/"), reported as ViewContent for retargeting audiences.
+const regionOf = (pathname: string) => (pathname === '/' ? DEFAULT_REGION : null);
+const CONTENT_CATEGORY = 'wedding_fair';
 
-// Reports a completed reservation. The URL becomes /<region>?rsvp=done first, then a Pixel
-// PageView marks that URL (for "URL contains" custom conversions per region) and the same
-// Meta "Lead" fires for every region, alongside GA4 "generate_lead" and GTM "reservation_submit".
+// Reports a completed reservation. The URL becomes /?rsvp=done first, then a Pixel
+// PageView marks that URL (for "URL contains" custom conversions) and Meta "Lead" fires,
+// alongside GA4 "generate_lead" and GTM "reservation_submit".
 // The visitor's name and phone are only known now, so the pixel is re-initialised with
 // advanced matching data right before those events.
 export function trackReservation(
@@ -106,7 +104,7 @@ export function Tracking() {
         }
         window.fbq?.('track', 'PageView');
         const region = regionOf(pathname);
-        if (region) window.fbq?.('track', 'ViewContent', { content_name: region, content_category: 'honeymoon_fair' });
+        if (region) window.fbq?.('track', 'ViewContent', { content_name: region, content_category: CONTENT_CATEGORY });
     }, [pathname]);
 
     if (pathname.startsWith('/admin')) return null;
@@ -138,7 +136,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '${META_PIXEL_ID}');
 fbq('track', 'PageView');
-${regionOf(pathname) ? `fbq('track', 'ViewContent', { content_name: '${regionOf(pathname)}', content_category: 'honeymoon_fair' });` : ''}`}
+${regionOf(pathname) ? `fbq('track', 'ViewContent', { content_name: '${regionOf(pathname)}', content_category: '${CONTENT_CATEGORY}' });` : ''}`}
             </Script>
             {/* Fallbacks for visitors without JavaScript. */}
             <noscript>

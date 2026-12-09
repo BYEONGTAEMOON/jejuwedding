@@ -64,8 +64,8 @@ export function PartnersEditor({ region, initial }: { region: string; initial: P
     return (
         <>
             <PageHeader
-                title="단독 특전 리조트"
-                description="여행지별로 사이트에서 옆으로 흘러가는 리조트 · 코스 목록입니다. 이미지를 클릭하면 새 사진으로 바꿀 수 있습니다."
+                title="허니문 리조트"
+                description="허니문 섹션에서 여행지별로 옆으로 흘러가는 리조트 · 코스 목록입니다. 이미지를 클릭하면 새 사진으로 바꿀 수 있습니다."
             />
             <div className="flex flex-col gap-5">
                 {categories.map((c, i) => (

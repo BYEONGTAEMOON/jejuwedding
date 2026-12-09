@@ -40,7 +40,7 @@ export function LocationEditor({ region, initial }: { region: string; initial: L
                             label="지도 검색어 (주소 또는 장소명)"
                             value={loc.mapQuery}
                             onChange={set('mapQuery')}
-                            placeholder="예: 대구 동구 동부로 149 신세계백화점"
+                            placeholder="예: 제주 제주시 동광로 34"
                         />
                         <div className="grid gap-4 sm:grid-cols-2">
                             <TextField

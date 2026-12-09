@@ -58,7 +58,7 @@ function OptionGroup({
               aria-checked={on}
               onClick={() => onSelect(o)}
               className={`cursor-pointer rounded border py-3.5 text-[15px] font-semibold ${
-                on ? "border-primary bg-primary text-white" : "border-taupe bg-white text-ink"
+                on ? "border-primary-dark bg-primary-dark text-white" : "border-taupe bg-white text-ink"
               }`}
             >
               {o}
@@ -198,16 +198,16 @@ export function RsvpForm({
     return (
       <div className="flex flex-col items-center gap-4 py-10 text-center">
         <div className="flex size-14 items-center justify-center rounded-full bg-primary text-2xl text-white">✓</div>
-        <div className="text-[26px]">예약이 완료되었습니다</div>
+        <div className="text-[26px] font-bold">참가신청이 완료되었습니다</div>
         <div className="text-[15px] leading-[1.7] text-body">
-          {name}님, {day} 방문 예약이 접수되었습니다. 허니문 전문 담당자가 곧 연락드릴게요.
+          {name}님, {day} 방문 참가신청이 접수되었습니다. 담당자가 곧 연락드릴게요.
         </div>
         <button
           type="button"
           onClick={reset}
-          className="mt-2 cursor-pointer rounded border border-taupe bg-transparent px-[22px] py-3 text-sm text-primary"
+          className="mt-2 cursor-pointer rounded border border-taupe bg-transparent px-[22px] py-3 text-sm text-primary-dark"
         >
-          다시 예약하기
+          다시 신청하기
         </button>
       </div>
     );
@@ -263,7 +263,7 @@ export function RsvpForm({
           setMonth(v);
           setError("");
         }}
-        className="grid-cols-2 [&>button]:px-2"
+        className="grid-cols-2 [&>button]:px-2 [&>button:last-child:nth-child(odd)]:col-span-2"
       />
       <OptionGroup
         label="방문 희망일"
@@ -315,7 +315,7 @@ export function RsvpForm({
         disabled={pending}
         className="cursor-pointer rounded border-none bg-primary p-[18px] text-[17px] font-semibold text-white hover:bg-primary-dark disabled:cursor-wait disabled:opacity-70"
       >
-        {pending ? "예약 접수 중…" : "박람회 사전예약 하기"}
+        {pending ? "신청 접수 중…" : "박람회 무료 참가신청"}
       </button>
     </form>
   );

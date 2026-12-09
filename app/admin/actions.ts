@@ -13,7 +13,7 @@ import { CONTENT_TAG, saveSection } from '@/lib/content';
 import { checkAdminPassword, MIN_PASSWORD_LENGTH, setAdminPassword } from '@/lib/admin-password';
 import { clearAttempts, clientIp, isLimited, recordAttempt } from '@/lib/rate-limit';
 import { createSessionToken, SESSION_COOKIE, SESSION_COOKIE_OPTIONS } from '@/lib/session';
-import { isRegion, regionPath } from '@/lib/regions';
+import { DEFAULT_REGION, isRegion, regionPath } from '@/lib/regions';
 import { sanitize, SECTION_KEYS, type SectionKey, type SiteContent } from '@/lib/site-content';
 import { RESERVATION_STATUSES, type ReservationStatus } from '@/lib/reservations';
 import { saveUpload } from '@/lib/local-store';
@@ -103,8 +103,8 @@ export async function saveContent<K extends SectionKey>(
         const clean = sanitize[key](value) as SiteContent[K];
         await saveSection(region, key, clean);
         updateTag(CONTENT_TAG);
-        // The region's page, the overview and the schedule all show this content.
-        after(() => submitIndexNow([regionPath(region), '/', '/schedule']));
+        // Tell search engines the fair page changed.
+        after(() => submitIndexNow([regionPath(region)]));
         return { ok: true, data: clean };
     } catch (e) {
         return fail(e);
@@ -197,7 +197,7 @@ export async function setPhoneBlocked(phone: string, blocked: boolean): Promise<
 export async function sendTestNotification(): Promise<ActionResult<string>> {
     await requireAdmin();
     const res = await notifyNewReservation({
-        region: 'daegu',
+        region: DEFAULT_REGION,
         name: '테스트',
         phone: '010-0000-0000',
         wedding_month: '알림 메일 테스트',

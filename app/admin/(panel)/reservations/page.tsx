@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { requireAdmin } from '@/lib/auth';
 import { listBlocked } from '@/lib/blocklist';
-import { REGIONS } from '@/lib/regions';
+import { REGION_FILTERS } from '@/lib/regions';
 import { PAGE_SIZE, RESERVATION_STATUSES, STATUS_LABELS } from '@/lib/reservations';
 import { listReservations } from '@/lib/reservations-db';
 import { PageHeader } from '../../_components/ui';
@@ -59,7 +59,7 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 />
                 <select name="region" defaultValue={region} className="rounded border border-taupe bg-white px-3 py-2 text-[15px]">
                     <option value="">전체 지역</option>
-                    {REGIONS.map((r) => (
+                    {REGION_FILTERS.map((r) => (
                         <option key={r.id} value={r.id}>
                             {r.label}
                         </option>

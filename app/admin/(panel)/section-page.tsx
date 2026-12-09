@@ -18,7 +18,7 @@ async function Loader({ params, render }: { params: Promise<{ region: string }>;
     return (
         <>
             <div className="mb-3 inline-flex rounded-full bg-petal/30 px-3 py-1 text-xs font-semibold text-primary-dark">
-                {label} 페이지 ({regionPath(region)}) 편집 중
+                {label}웨딩박람회 페이지 ({regionPath(region)}) 편집 중
             </div>
             {render(content, region)}
         </>

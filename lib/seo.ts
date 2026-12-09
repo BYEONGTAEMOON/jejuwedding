@@ -1,67 +1,61 @@
 // Shared SEO settings: the canonical domain, page metadata, and Schema.org JSON-LD
-// built from the same content the pages render.
+// built from the same content the page renders.
 import type { Metadata } from 'next';
 import { cacheLife } from 'next/cache';
-import { FAQS } from '@/app/_content';
-import { REGION_LABELS, regionInfo, regionPath, type RegionId } from './regions';
+import { faqs } from '@/app/_content';
 import type { SiteContent } from './site-content';
 
-// Canonical origin: NEXT_PUBLIC_SITE_URL once the domain is connected, else the Vercel
-// production domain, else local dev.
+// Canonical origin: NEXT_PUBLIC_SITE_URL (https://jejuwedding.app once that domain is
+// connected in Vercel, see README), else the Vercel production domain, else local dev.
 export const SITE_URL = (
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : 'http://localhost:3000')
 ).replace(/\/$/, '');
-export const SITE_NAME = '반하나투어 허니문박람회';
-// Brand as it ends each region page title ("대구 허니문박람회 | 반하나투어").
-export const BRAND = '반하나투어';
-// Date the site went live; stands in for "last updated" where nothing was saved yet.
-export const SITE_PUBLISHED = '2026-10-20T00:00:00+09:00';
 
-// Brand card used as the share image on every page.
+// The search keyword the whole site is built around.
+export const SITE_NAME = '제주웨딩박람회';
+// Other ways people search for the same fair.
+export const SITE_ALT_NAMES = ['제주 웨딩박람회', '제주도 웨딩박람회', '제주 결혼박람회', '제주 웨딩페어', 'Jeju Wedding Fair'];
+// Date the site went live; stands in for "last updated" where nothing was saved yet.
+export const SITE_PUBLISHED = '2026-12-08T00:00:00+09:00';
+
+// Brand card used as the share image.
 export const DEFAULT_OG_IMAGE = {
-    url: '/og/banhanatour.jpg',
+    url: '/og/jejuwedding.jpg',
     width: 1200,
     height: 630,
-    alt: 'BANHANATOUR 반하나투어 허니문박람회',
+    alt: '제주웨딩박람회 Jeju Wedding Fair',
 };
 
-// "/": title, description and share copy.
-export const HOME_SEO = {
-    title: `${SITE_NAME} | ${REGION_LABELS}`,
-    description: `${REGION_LABELS} 허니문박람회 일정과 혜택을 확인하세요. 몰디브, 발리, 하와이, 유럽 등 인기 신혼여행지 상담부터 허니문 특가와 다양한 계약 혜택까지 반하나투어에서 만나보세요.`,
-    ogDescription: `${REGION_LABELS} 허니문박람회 일정과 신혼여행 특가 혜택을 확인하세요. 인기 허니문 지역 비교 상담과 다양한 박람회 혜택을 제공합니다.`,
-};
+export const SITE_KEYWORDS = [
+    SITE_NAME,
+    ...SITE_ALT_NAMES.slice(0, 4),
+    '제주웨딩박람회 일정',
+    '제주 웨딩홀',
+    '제주 드레스',
+    '제주 스드메',
+    '제주 허니문',
+    '제주 예물',
+    '제주 한복',
+];
 
-// "/schedule" title; the description adds the current dates (see app/schedule/page.tsx).
-export const SCHEDULE_TITLE = `${REGION_LABELS} 허니문박람회 일정 | ${BRAND}`;
-export const SCHEDULE_DESCRIPTION = `${REGION_LABELS} 허니문박람회(신혼여행박람회) 일정을 한눈에 확인하세요. 지역별 장소와 시간, 무료 사전예약 혜택을 안내합니다.`;
+// Placeholder copy reads "일정 추후 안내" / "… (추후 안내)".
+const isPlaceholder = (s: string) => !s || s.includes('추후');
 
-// "대구 허니문박람회 | 반하나투어"
-export const regionTitle = (region: RegionId) => `${regionInfo(region).label} 허니문박람회 | ${BRAND}`;
+// "제주웨딩박람회 | 12.19 (토) – 12.20 (일) 제주 샬롬호텔 무료 참가신청"
+export function homeTitle({ event, location }: SiteContent) {
+    const when = isPlaceholder(event.dateMain) ? '' : ` ${event.dateMain}`;
+    const where = isPlaceholder(location.placeName) ? '' : ` ${location.placeName}`;
+    return `${SITE_NAME} |${when}${where} 무료 참가신청`;
+}
 
-// Business details as printed in the site footer.
-const ORGANIZATION = {
-    '@type': 'TravelAgency',
-    '@id': `${SITE_URL}/#organization`,
-    name: '반하나투어',
-    alternateName: 'BANHANATOUR',
-    legalName: '(주)반하다컨설팅',
-    taxID: '199-86-00338',
-    telephone: '+82-10-8827-0696',
-    url: SITE_URL,
-    logo: `${SITE_URL}/icon.png`,
-    image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
-    address: {
-        '@type': 'PostalAddress',
-        streetAddress: '자유평화로 11, 2층(범천동, 누리엔)',
-        addressLocality: '부산진구',
-        addressRegion: '부산광역시',
-        addressCountry: 'KR',
-    },
-};
+export function homeDescription({ event, location }: SiteContent) {
+    const when = isPlaceholder(event.dateMain) ? '' : ` ${event.dateMain}`;
+    const where = isPlaceholder(location.placeName) ? '' : `, ${location.placeName}`;
+    return `${SITE_NAME}${when}${where}. 드레스·스튜디오·메이크업, 제주 웨딩홀, 허니문, 예물·예복·한복·가전까지 한자리에서 비교하고 방문 사은품 100% 증정과 계약 혜택을 받아보세요.`;
+}
 
 type PageSeo = {
     title: string;
@@ -69,16 +63,15 @@ type PageSeo = {
     path: string;
     ogTitle?: string;
     ogDescription?: string;
-    // Absolute URL of a page-specific share image; falls back to DEFAULT_OG_IMAGE.
-    image?: string;
 };
 
 // Page metadata with canonical URL, Open Graph and Twitter card filled in consistently.
-export function pageMetadata({ title, description, path, ogTitle, ogDescription, image }: PageSeo): Metadata {
-    const images = image ? [{ url: image, alt: ogTitle ?? title }] : [DEFAULT_OG_IMAGE];
+export function pageMetadata({ title, description, path, ogTitle, ogDescription }: PageSeo): Metadata {
+    const images = [DEFAULT_OG_IMAGE];
     return {
         title: { absolute: title },
         description,
+        keywords: SITE_KEYWORDS,
         // Lets Google show the large share image in results and Discover.
         robots: { index: true, follow: true, 'max-image-preview': 'large' },
         alternates: { canonical: path, types: { 'application/rss+xml': '/rss.xml' } },
@@ -100,49 +93,22 @@ export function pageMetadata({ title, description, path, ogTitle, ogDescription,
     };
 }
 
-// Placeholder copy new regions start with ("일정 추후 안내", "… (추후 안내)").
-const isPlaceholder = (s: string) => !s || s.includes('추후');
-
-export function regionDescription(region: RegionId, { event, location }: SiteContent) {
-    const { label } = regionInfo(region);
-    const when = isPlaceholder(event.dateMain) ? '' : ` ${event.dateMain}`;
-    const where = isPlaceholder(location.placeName) ? '' : `, ${location.placeName}`;
-    // "대구 허니문박람회 1.9 (토) – 1.10 (일), 대구 신세계백화점 일정과 혜택을 확인하세요. …"
-    return `${label} 허니문박람회${when}${where} 일정과 혜택을 확인하세요. 몰디브·발리·하와이·유럽 등 인기 신혼여행지 1:1 상담과 허니문 특가, 박람회 계약 혜택을 반하나투어에서 만나보세요.`;
-}
-
-// Photo for a region's Event markup: the hero uploaded from the admin, if any.
-export const regionImage = ({ hero }: SiteContent) =>
-    hero.image.startsWith('https://') ? hero.image : undefined;
-
 /* ---------- JSON-LD ---------- */
 
-export function homeJsonLd() {
-    return {
-        '@context': 'https://schema.org',
-        '@graph': [
-            ORGANIZATION,
-            {
-                '@type': 'WebSite',
-                '@id': `${SITE_URL}/#website`,
-                name: SITE_NAME,
-                alternateName: ['반하나투어 허니문 박람회', 'BANHANATOUR HONEYMOON FAIR'],
-                description: HOME_SEO.description,
-                url: SITE_URL,
-                inLanguage: 'ko-KR',
-                publisher: { '@id': `${SITE_URL}/#organization` },
-            },
-            {
-                '@type': 'FAQPage',
-                mainEntity: FAQS.map((f) => ({
-                    '@type': 'Question',
-                    name: f.q,
-                    acceptedAnswer: { '@type': 'Answer', text: f.a },
-                })),
-            },
-        ],
-    };
-}
+const ORGANIZATION = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    alternateName: 'JEJU WEDDING FAIR',
+    telephone: '+82-10-8827-0696',
+    url: SITE_URL,
+    logo: `${SITE_URL}/icon.png`,
+    image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
+};
+
+// Photo uploaded from the admin, if any; otherwise the share image.
+const fairImage = ({ hero }: SiteContent) =>
+    hero.image.startsWith('https://') ? hero.image : `${SITE_URL}${DEFAULT_OG_IMAGE.url}`;
 
 // Today in Korea. Cached for a day so static pages can read the clock.
 export async function kstToday() {
@@ -158,7 +124,7 @@ export async function kstToday() {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-// "10.24 (토) – 10.25 (일)" → ISO dates. The text carries no year, so a date more than
+// "12.19 (토) – 12.20 (일)" → ISO dates. The text carries no year, so a date more than
 // three months before `today` is taken to be next year's. Returns null when undated.
 export function fairDates(dateMain: string, today: { year: number; month: number }) {
     const days = [...dateMain.matchAll(/(\d{1,2})\.(\d{1,2})/g)].map((m) => [Number(m[1]), Number(m[2])]);
@@ -172,23 +138,18 @@ export function fairDates(dateMain: string, today: { year: number; month: number
     };
 }
 
-// Event markup for a region's fair, or null until it has a real date and venue.
-export function fairEvent(
-    region: RegionId,
-    content: SiteContent,
-    today: { year: number; month: number },
-) {
-    const { label } = regionInfo(region);
-    const url = `${SITE_URL}${regionPath(region)}`;
+// Event markup for the fair, or null until it has a real date and venue.
+function fairEvent(content: SiteContent, today: { year: number; month: number }) {
     const dates = fairDates(content.event.dateMain, today);
     const { location } = content;
     if (!dates || isPlaceholder(location.placeName)) return null;
     return {
         '@type': 'Event',
-        name: `${label} 허니문박람회`,
-        alternateName: [`${label} 허니문 박람회`, `${label} 신혼여행박람회`],
-        description: regionDescription(region, content),
-        url,
+        '@id': `${SITE_URL}/#event`,
+        name: SITE_NAME,
+        alternateName: SITE_ALT_NAMES,
+        description: homeDescription(content),
+        url: SITE_URL,
         ...dates,
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -199,38 +160,48 @@ export function fairEvent(
             address: {
                 '@type': 'PostalAddress',
                 streetAddress: [location.address1, location.address2].filter(Boolean).join(' '),
+                addressRegion: '제주특별자치도',
                 addressCountry: 'KR',
             },
         },
-        image: [regionImage(content) ?? `${SITE_URL}${DEFAULT_OG_IMAGE.url}`],
-        organizer: ORGANIZATION,
-        // The page advertises free entry ("입장료 무료").
+        image: [fairImage(content)],
+        organizer: { '@id': `${SITE_URL}/#organization` },
+        // Entry is free ("박람회 무료 참가신청").
         offers: {
             '@type': 'Offer',
             price: 0,
             priceCurrency: 'KRW',
             availability: 'https://schema.org/InStock',
-            url,
+            url: `${SITE_URL}/#rsvp`,
         },
     };
 }
 
-export function regionJsonLd(
-    region: RegionId,
-    content: SiteContent,
-    today: { year: number; month: number },
-) {
-    const { label } = regionInfo(region);
-    const event = fairEvent(region, content, today);
-    const graph: object[] = [
-        {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-                { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE_URL },
-                { '@type': 'ListItem', position: 2, name: `${label} 허니문박람회`, item: `${SITE_URL}${regionPath(region)}` },
-            ],
-        },
-        ...(event ? [event] : []),
-    ];
-    return { '@context': 'https://schema.org', '@graph': graph };
+export function homeJsonLd(content: SiteContent, today: { year: number; month: number }) {
+    const event = fairEvent(content, today);
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [
+            ORGANIZATION,
+            {
+                '@type': 'WebSite',
+                '@id': `${SITE_URL}/#website`,
+                name: SITE_NAME,
+                alternateName: SITE_ALT_NAMES,
+                description: homeDescription(content),
+                url: SITE_URL,
+                inLanguage: 'ko-KR',
+                publisher: { '@id': `${SITE_URL}/#organization` },
+            },
+            ...(event ? [event] : []),
+            {
+                '@type': 'FAQPage',
+                mainEntity: faqs(content).map((f) => ({
+                    '@type': 'Question',
+                    name: f.q,
+                    acceptedAnswer: { '@type': 'Answer', text: f.a },
+                })),
+            },
+        ],
+    };
 }

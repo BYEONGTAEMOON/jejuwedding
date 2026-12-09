@@ -33,7 +33,7 @@ export function HeroEditor({ region, initial, defaultSrc }: { region: string; in
                             hint="화면 낭독기와 검색엔진이 읽는 문구입니다. 사진 내용을 짧게 적어 주세요."
                             value={hero.alt}
                             onChange={(alt) => editor.update({ ...hero, alt })}
-                            placeholder="예: 대구 신세계백화점 야경"
+                            placeholder="예: 제주웨딩박람회가 열리는 제주 샬롬호텔 전경"
                         />
                         <p className="m-0 text-[13px] text-muted">
                             {hero.image ? '관리자에서 올린 사진을 사용 중입니다.' : '기본 사진(public/assets/hero.jpg)을 사용 중입니다.'}

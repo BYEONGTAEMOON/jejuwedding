@@ -1,5 +1,5 @@
 import { isAdmin } from '@/lib/auth';
-import { isRegion, regionInfo } from '@/lib/regions';
+import { regionLabel } from '@/lib/regions';
 import { formatKst, SOURCE_KEYS, STATUS_LABELS, type Reservation } from '@/lib/reservations';
 import { allReservations } from '@/lib/reservations-db';
 
@@ -30,7 +30,7 @@ export async function GET(request: Request) {
     const lines = rows.map((r) =>
         [
             formatKst(r.created_at),
-            isRegion(r.region) ? regionInfo(r.region).label : '대구',
+            regionLabel(r.region ?? 'daegu'),
             r.name,
             r.phone,
             r.wedding_month,

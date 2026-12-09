@@ -3,7 +3,7 @@ import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { requireAdmin } from '@/lib/auth';
 import { getSiteContentFresh } from '@/lib/content';
-import { isRegion, REGIONS, regionInfo, regionPath } from '@/lib/regions';
+import { REGIONS, regionLabel, regionPath } from '@/lib/regions';
 import { formatKst, STATUS_LABELS } from '@/lib/reservations';
 import { countReservations, listReservations } from '@/lib/reservations-db';
 import { PageHeader } from '../_components/ui';
@@ -63,7 +63,7 @@ async function Dashboard() {
     return (
         <div className="flex flex-col gap-6">
             <div className="grid grid-cols-3 gap-3">
-                <Stat label="오늘 신청 (전 지역)" value={today.toLocaleString()} href="/admin/reservations" />
+                <Stat label="오늘 신청" value={today.toLocaleString()} href="/admin/reservations" />
                 <Stat label="미처리 (신규)" value={fresh.toLocaleString()} href="/admin/reservations?status=new" />
                 <Stat label="전체 신청" value={total.toLocaleString()} href="/admin/reservations" />
             </div>
@@ -110,7 +110,7 @@ async function Dashboard() {
                         {recent.map((r) => (
                             <li key={r.id} className="flex flex-wrap gap-x-4 gap-y-1 border-b border-line py-2.5 last:border-0">
                                 <span className="text-muted">{formatKst(r.created_at)}</span>
-                                <span className="text-muted">{isRegion(r.region) ? regionInfo(r.region).label : '대구'}</span>
+                                <span className="text-muted">{regionLabel(r.region ?? 'daegu')}</span>
                                 <b>{r.name}</b>
                                 <span>{r.phone}</span>
                                 <span className="text-muted">{r.visit_day} 방문</span>

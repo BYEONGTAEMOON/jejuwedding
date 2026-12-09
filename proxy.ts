@@ -1,9 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { isRegion } from './lib/regions';
 import { refreshSessionToken, SESSION_COOKIE, SESSION_COOKIE_OPTIONS } from './lib/session';
-
-// Single-segment pages other than the regions.
-const PAGES = new Set(['schedule']);
 
 export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
@@ -26,23 +22,8 @@ export function proxy(request: NextRequest) {
         response.cookies.set(SESSION_COOKIE, refreshed.token, { ...SESSION_COOKIE_OPTIONS, maxAge: refreshed.maxAge });
         return response;
     }
-
-    // "/[region]" streams its page, so notFound() there would keep a 200 status.
-    // Unknown slugs are rejected here, before rendering starts. Files ("/favicon.ico")
-    // and framework paths ("/_next", "/__nextjs…") pass through.
-    const slug = pathname.slice(1);
-    // "/Daegu" → "/daegu" (301), so a mistyped or shared mixed-case link keeps one URL.
-    const lower = slug.toLowerCase();
-    if (lower !== slug && (isRegion(lower) || PAGES.has(lower))) {
-        const url = request.nextUrl.clone();
-        url.pathname = `/${lower}`;
-        return NextResponse.redirect(url, 301);
-    }
-    if (!isRegion(slug) && !PAGES.has(slug) && !slug.includes('.') && !slug.startsWith('_')) {
-        return NextResponse.rewrite(new URL('/_not-found', request.url), { status: 404 });
-    }
 }
 
 export const config = {
-    matcher: ['/admin', '/admin/:path*', '/:slug'],
+    matcher: ['/admin', '/admin/:path*'],
 };

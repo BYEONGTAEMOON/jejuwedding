@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { formatKst, RESERVATION_STATUSES, sourceLabel, STATUS_LABELS, type Reservation, type ReservationStatus } from '@/lib/reservations';
-import { isRegion, regionInfo } from '@/lib/regions';
+import { regionLabel } from '@/lib/regions';
 import { deleteReservation, setPhoneBlocked, updateReservation } from '../../actions';
 
 const STATUS_STYLES: Record<ReservationStatus, string> = {
@@ -34,7 +34,7 @@ function Row({ r, blocked }: { r: Reservation; blocked: boolean }) {
     return (
         <tr className={`border-b border-line align-top ${pending ? 'opacity-60' : ''}`}>
             <td className="px-3 py-2.5 whitespace-nowrap text-muted">{formatKst(r.created_at)}</td>
-            <td className="px-3 py-2.5 whitespace-nowrap">{isRegion(r.region) ? regionInfo(r.region).label : '대구'}</td>
+            <td className="px-3 py-2.5 whitespace-nowrap">{regionLabel(r.region ?? 'daegu')}</td>
             <td className="px-3 py-2.5 font-semibold whitespace-nowrap">{r.name}</td>
             <td className="px-3 py-2.5 whitespace-nowrap">
                 <a href={`tel:${r.phone.replace(/\D/g, '')}`} className="text-ink">{r.phone}</a>

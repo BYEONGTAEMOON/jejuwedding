@@ -20,7 +20,7 @@ export function Partners({ categories }: { categories: PartnerCategory[] }) {
                         className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6"
                     >
                         <div className="flex flex-none items-baseline gap-2 sm:w-[112px] sm:flex-col sm:items-center sm:gap-1 sm:rounded sm:border sm:border-line sm:bg-paper sm:py-6">
-                            <h3 className="m-0 text-[15px] font-semibold text-primary">
+                            <h3 className="m-0 text-[15px] font-semibold text-mauve">
                                 {c.label}
                             </h3>
                             <span className="text-[13px] text-muted">

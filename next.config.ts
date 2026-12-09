@@ -8,6 +8,15 @@ const blobStoreId = process.env.BLOB_READ_WRITE_TOKEN?.split('_')[3]?.toLowerCas
 const nextConfig: NextConfig = {
     devIndicators: false,
     poweredByHeader: false,
+    // The earlier honeymoon-fair pages (/daegu, /ulsan, /pohang, /schedule) and a /jeju
+    // link all land on the one fair page.
+    async redirects() {
+        return ['daegu', 'ulsan', 'pohang', 'schedule', 'jeju'].map((slug) => ({
+            source: `/${slug}`,
+            destination: '/',
+            permanent: true,
+        }));
+    },
     async headers() {
         return [
             {

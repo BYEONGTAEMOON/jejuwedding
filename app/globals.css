@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* One gothic family (Pretendard) for every heading and body text. */
+  /* Pretendard for all text. */
   --font-sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
-  /* Ocean palette built around the brand blue (#1c6cc9). */
-  --color-cream: #f4f7fb;
-  --color-paper: #fbfdff;
-  --color-sand: #e8f0f9;
-  --color-parchment: #dbe6f3;
-  --color-line: #d9e3ef;
-  --color-taupe: #b7c7dc;
-  --color-ink: #15202e;
-  --color-body: #475467;
-  --color-muted: #5f6c7e;
-  --color-petal: #a8cdf3;
-  --color-petal-ink: #0d2747; /* text on petal; white is only 1.6:1 there */
-  --color-petal-body: #1f3d63;
-  --color-primary: #1c6cc9;
-  --color-primary-dark: #15559f;
-  --color-mauve: #44678f;
-  --color-gold: #1b7488;
-  --color-champagne: #ffe39a;
+  /* Warm blush palette built around the brand coral (#E0706F). */
+  --color-cream: #fdf8f6;
+  --color-paper: #ffffff;
+  --color-sand: #f8ede9;
+  --color-parchment: #f2e1db;
+  --color-line: #eedfd9;
+  --color-taupe: #dcc4bc;
+  --color-ink: #2a2023;
+  --color-body: #4f4246;
+  --color-muted: #75666a;
+  --color-petal: #fbe5e2;
+  --color-petal-ink: #57211f;
+  --color-petal-body: #7a3a37;
+  --color-primary: #e0706f;
+  --color-primary-dark: #bd4c4b; /* text and hover on white: 4.6:1 */
+  --color-mauve: #9a5654;
+  --color-gold: #94644a;
+  --color-champagne: #ffe2c4;
   --color-rose: #d0414b;
 
   --animate-ticker-in: ticker-in 0.5s ease;
@@ -69,6 +69,6 @@
   }
 
   input::placeholder {
-    color: #a3b1c2;
+    color: #b9a9a4;
   }
 }

@@ -1,22 +1,22 @@
 import { Analytics } from '@vercel/analytics/next';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
-import { DEFAULT_OG_IMAGE, HOME_SEO, SITE_NAME, SITE_URL } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo';
 import { Tracking } from './_components/tracking';
 import './globals.css';
 
-// Defaults for every page; "/" and each region page override title, description,
-// canonical URL and share image through pageMetadata() in lib/seo.ts.
+// Defaults for every page; "/" overrides title, description and canonical URL
+// through pageMetadata() in lib/seo.ts.
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     applicationName: SITE_NAME,
     title: SITE_NAME,
-    description: HOME_SEO.description,
     openGraph: { type: 'website', locale: 'ko_KR', siteName: SITE_NAME, images: [DEFAULT_OG_IMAGE] },
     twitter: { card: 'summary_large_image', images: [DEFAULT_OG_IMAGE.url] },
     verification: {
         other: {
-            // Both Naver Search Advisor registrations; drop one only after it is removed there.
+            // Naver Search Advisor registrations of the earlier domain; add the code Naver
+            // issues for jejuwedding.app here (see README) and drop these once it is verified.
             'naver-site-verification': [
                 '15ce7085dda37415e1b840d405fa0e4e840102fc',
                 'de2c1ca39ab7134de43918804473a3cc964aa4c0',
@@ -25,6 +25,8 @@ export const metadata: Metadata = {
         },
     },
 };
+
+export const viewport: Viewport = { themeColor: '#e0706f' };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (

@@ -1,6 +1,6 @@
 import 'server-only';
 import { RESERVATIONS_FILE, readJson, updateJson } from './local-store';
-import { isRegion } from './regions';
+import { isRegionFilter } from './regions';
 import { RESERVATION_STATUSES, type Reservation, type ReservationStatus } from './reservations';
 import { db, isDbConfigured } from './db';
 
@@ -39,7 +39,7 @@ async function dbQuery(filter: ReservationFilter, from: number, to: number) {
     const conds = [sql`true`];
     const status = validStatus(filter.status);
     if (status) conds.push(sql`status = ${status}`);
-    if (isRegion(filter.region)) conds.push(sql`region = ${filter.region}`);
+    if (isRegionFilter(filter.region)) conds.push(sql`region = ${filter.region}`);
     if (filter.since) conds.push(sql`created_at >= ${filter.since}`);
     const q = cleanQuery(filter.q);
     if (q) {
@@ -65,7 +65,7 @@ async function localFiltered(filter: ReservationFilter): Promise<Reservation[]> 
 
     return rows
         .filter((r) => !status || r.status === status)
-        .filter((r) => !isRegion(filter.region) || (r.region ?? 'daegu') === filter.region)
+        .filter((r) => !isRegionFilter(filter.region) || (r.region ?? 'daegu') === filter.region)
         .filter((r) => !filter.since || r.created_at >= filter.since)
         .filter((r) => {
             if (!q) return true;
