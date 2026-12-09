@@ -1,9 +1,9 @@
 import { getContentUpdatedAt, getSiteContent } from '@/lib/content';
 import { DEFAULT_REGION } from '@/lib/regions';
-import { homeDescription, homeTitle, SITE_NAME, SITE_PUBLISHED, SITE_URL } from '@/lib/seo';
+import { eventDescription, HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_PUBLISHED, SITE_URL } from '@/lib/seo';
 
-// RSS for Naver Search Advisor: the fair page, with the same title and description it
-// uses. Naver rejects items without pubDate, so it carries the last admin save.
+// RSS for Naver Search Advisor: the fair page, with its title and the current dates and venue.
+// Naver rejects items without pubDate, so it carries the last admin save.
 
 const escapeXml = (s: string) =>
     s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!);
@@ -16,8 +16,10 @@ export async function GET() {
         getSiteContent(DEFAULT_REGION),
         getContentUpdatedAt(DEFAULT_REGION),
     ]);
-    const updatedAt = rfc822(updated ?? SITE_PUBLISHED);
-    const description = escapeXml(homeDescription(content));
+    // Newer of the last admin save and the last code-side copy change.
+    const updatedAt = rfc822(
+        updated && Date.parse(updated) > Date.parse(SITE_PUBLISHED) ? updated : SITE_PUBLISHED,
+    );
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -25,14 +27,14 @@ export async function GET() {
     <title>${escapeXml(SITE_NAME)}</title>
     <link>${SITE_URL}</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>${description}</description>
+    <description>${escapeXml(HOME_DESCRIPTION)}</description>
     <language>ko</language>
     <lastBuildDate>${updatedAt}</lastBuildDate>
     <item>
-      <title>${escapeXml(homeTitle(content))}</title>
-      <link>${SITE_URL}/</link>
-      <guid isPermaLink="true">${SITE_URL}/</guid>
-      <description>${description}</description>
+      <title>${escapeXml(HOME_TITLE)}</title>
+      <link>${SITE_URL}</link>
+      <guid isPermaLink="true">${SITE_URL}</guid>
+      <description>${escapeXml(eventDescription(content))}</description>
       <pubDate>${updatedAt}</pubDate>
     </item>
   </channel>

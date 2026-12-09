@@ -71,7 +71,7 @@ export function WhySection() {
                 <div className="flex flex-col gap-3">
                     <Eyebrow className="text-petal-body">WHY JEJU WEDDING FAIR</Eyebrow>
                     <h2 className="m-0 text-[26px] leading-[1.45] font-bold text-petal-ink">
-                        제주 예비부부가 인정한
+                        제주 예비부부가 인정한{' '}
                         <br />
                         제주 웨딩페어의 품격
                     </h2>
@@ -119,7 +119,7 @@ export function BenefitsSection({ title }: { title: React.ReactNode }) {
                             <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-[2px] bg-parchment">
                                 <Image
                                     src={b.image}
-                                    alt={`${b.value} 혜택`}
+                                    alt={b.alt}
                                     fill
                                     sizes="(max-width: 640px) 104px, 220px"
                                     className="object-cover"

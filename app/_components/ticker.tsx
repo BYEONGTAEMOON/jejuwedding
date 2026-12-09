@@ -15,8 +15,9 @@ export function Ticker({ items }: { items: string[] }) {
 
   return (
     <div className="flex h-9 items-center justify-center gap-2.5 overflow-hidden bg-petal text-[13px] text-petal-ink">
-      <span className="size-1.5 flex-none rounded-full bg-primary" />
-      <span key={tick} className="inline-block animate-ticker-in" aria-live="polite">
+      <span aria-hidden="true" className="size-1.5 flex-none rounded-full bg-primary" />
+      {/* No aria-live: a line that changes every few seconds would keep interrupting screen readers. */}
+      <span key={tick} className="inline-block animate-ticker-in">
         {items[tick % items.length]}
       </span>
     </div>

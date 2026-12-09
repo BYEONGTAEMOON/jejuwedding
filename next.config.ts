@@ -9,12 +9,13 @@ const nextConfig: NextConfig = {
     devIndicators: false,
     poweredByHeader: false,
     // The earlier honeymoon-fair pages (/daegu, /ulsan, /pohang, /schedule) and a /jeju
-    // link all land on the one fair page.
+    // link all land on the one fair page. 301 rather than Next's default 308, which older
+    // crawlers (Naver's included) don't always treat as a permanent move.
     async redirects() {
         return ['daegu', 'ulsan', 'pohang', 'schedule', 'jeju'].map((slug) => ({
             source: `/${slug}`,
             destination: '/',
-            permanent: true,
+            statusCode: 301,
         }));
     },
     async headers() {
@@ -29,6 +30,12 @@ const nextConfig: NextConfig = {
                     { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
                     { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
                 ],
+            },
+            {
+                // Photos in public/ have stable names, so they can be replaced in a deploy: browsers
+                // keep them a day, the CDN a week. /_next/image inherits this max-age as well.
+                source: '/:dir(assets|og)/:path*',
+                headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400' }],
             },
             {
                 source: '/admin/:path*',

@@ -46,10 +46,11 @@ export const PREMIUM_LIST = '드레스 · 스튜디오 · 메이크업 · 웨딩
 
 // Benefit rows, one per category, each with a photo in public/assets/benefits/.
 // Each detail is a [plain text, bold text] pair joined with " · ".
-export const BENEFITS: { value: string; image: string; title: string; details: [string, string][] }[] = [
+export const BENEFITS: { value: string; image: string; alt: string; title: string; details: [string, string][] }[] = [
     {
         value: '드레스',
         image: '/assets/benefits/dress.jpg',
+        alt: '하이엔드 웨딩드레스를 입은 신부',
         title: '하이엔드 드레스 무료 피팅',
         details: [
             ['참가하신 모든 예신', '무료 드레스 피팅'],
@@ -60,12 +61,14 @@ export const BENEFITS: { value: string; image: string; title: string; details: [
     {
         value: '스튜디오',
         image: '/assets/benefits/studio.jpg',
+        alt: '스튜디오에서 웨딩 촬영 중인 신랑 신부',
         title: '인생 사진 스튜디오',
         details: [['결혼의 인생 사진을 만나볼 수 있는', '스튜디오 상담']],
     },
     {
         value: '웨딩홀',
         image: '/assets/benefits/hall.jpg',
+        alt: '꽃장식과 원형 테이블이 놓인 웨딩홀 연회장',
         title: '제주 웨딩홀 특별기획',
         details: [
             ['대관료', '최대 할인'],
@@ -77,6 +80,7 @@ export const BENEFITS: { value: string; image: string; title: string; details: [
     {
         value: '허니문',
         image: '/assets/benefits/honeymoon.jpg',
+        alt: '바다가 내려다보이는 허니문 리조트',
         title: '허니문 얼리버드 특가',
         details: [
             ['인기 지역 총출동', '커플 최대 할인'],
@@ -87,6 +91,7 @@ export const BENEFITS: { value: string; image: string; title: string; details: [
     {
         value: '예물',
         image: '/assets/benefits/jewelry.jpg',
+        alt: '결혼 예물 커플링',
         title: '예물 혜택',
         details: [
             ['예물', '20~30% 할인'],
@@ -97,6 +102,7 @@ export const BENEFITS: { value: string; image: string; title: string; details: [
     {
         value: '예복',
         image: '/assets/benefits/suit.jpg',
+        alt: '신랑 예복 수트',
         title: '예복 혜택',
         details: [
             ['상담만 받아도', '넥타이 1개 증정'],
@@ -107,6 +113,7 @@ export const BENEFITS: { value: string; image: string; title: string; details: [
     {
         value: '한복',
         image: '/assets/benefits/hanbok.jpg',
+        alt: '한복을 입은 신부',
         title: '한복 혜택',
         details: [
             ['커플 한복 맞춤 시', '60만원 상당 촬영 한복 서비스'],
@@ -117,6 +124,7 @@ export const BENEFITS: { value: string; image: string; title: string; details: [
     {
         value: '가전',
         image: '/assets/benefits/appliance.jpg',
+        alt: '혼수 가전 세탁기와 의류관리기',
         title: '가전 혜택',
         details: [
             ['금액대별', '특별 혜택가 (박람회 방문 시)'],
@@ -127,6 +135,7 @@ export const BENEFITS: { value: string; image: string; title: string; details: [
     {
         value: '에스테틱',
         image: '/assets/benefits/aesthetic.jpg',
+        alt: '얼굴 관리를 받는 신부 에스테틱',
         title: '신부신랑 관리케어',
         details: [['신부신랑 관리케어', '패키지 프로모션']],
     },

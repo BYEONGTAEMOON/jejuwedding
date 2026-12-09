@@ -18,15 +18,16 @@ export const SITE_URL = (
 export const SITE_NAME = '제주웨딩박람회';
 // Other ways people search for the same fair.
 export const SITE_ALT_NAMES = ['제주 웨딩박람회', '제주도 웨딩박람회', '제주 결혼박람회', '제주 웨딩페어', 'Jeju Wedding Fair'];
-// Date the site went live; stands in for "last updated" where nothing was saved yet.
-export const SITE_PUBLISHED = '2026-12-08T00:00:00+09:00';
+// Last change to the page copy in code; stands in for "last updated" (sitemap lastmod, RSS
+// pubDate) until the admin saves something newer. Bump it when titles or copy change.
+export const SITE_PUBLISHED = '2026-12-09T00:00:00+09:00';
 
-// Brand card used as the share image.
+// Brand card used as the share image: the venue photo with the fair's name.
 export const DEFAULT_OG_IMAGE = {
     url: '/og/jejuwedding.jpg',
     width: 1200,
     height: 630,
-    alt: '제주웨딩박람회 Jeju Wedding Fair',
+    alt: '제주 샬롬호텔에서 열리는 제주웨딩박람회 무료 참가신청 안내',
 };
 
 export const SITE_KEYWORDS = [
@@ -44,14 +45,16 @@ export const SITE_KEYWORDS = [
 // Placeholder copy reads "일정 추후 안내" / "… (추후 안내)".
 const isPlaceholder = (s: string) => !s || s.includes('추후');
 
-// "제주웨딩박람회 | 12.19 (토) – 12.20 (일) 제주 샬롬호텔 무료 참가신청"
-export function homeTitle({ event, location }: SiteContent) {
-    const when = isPlaceholder(event.dateMain) ? '' : ` ${event.dateMain}`;
-    const where = isPlaceholder(location.placeName) ? '' : ` ${location.placeName}`;
-    return `${SITE_NAME} |${when}${where} 무료 참가신청`;
-}
+// Home page title and descriptions. Both spellings ("제주 웨딩박람회" and "제주웨딩박람회")
+// appear, since people search for both.
+export const HOME_TITLE = `제주 웨딩박람회 최대규모 전시 현장 | ${SITE_NAME}`;
+export const HOME_DESCRIPTION =
+    '제주 최대규모 웨딩박람회에서 웨딩홀, 스드메, 예물, 예복, 한복, 허니문 등 결혼 준비에 필요한 다양한 업체와 혜택을 한자리에서 만나보세요. 제주 웨딩박람회 일정과 참가 혜택을 확인하세요.';
+export const HOME_OG_DESCRIPTION =
+    '제주 웨딩박람회에서 웨딩홀, 스드메, 예물, 예복, 허니문까지 한자리에서 비교하고 다양한 박람회 혜택을 확인하세요.';
 
-export function homeDescription({ event, location }: SiteContent) {
+// Event description for the JSON-LD and RSS: follows the admin-edited date and venue.
+export function eventDescription({ event, location }: SiteContent) {
     const when = isPlaceholder(event.dateMain) ? '' : ` ${event.dateMain}`;
     const where = isPlaceholder(location.placeName) ? '' : `, ${location.placeName}`;
     return `${SITE_NAME}${when}${where}. 드레스·스튜디오·메이크업, 제주 웨딩홀, 허니문, 예물·예복·한복·가전까지 한자리에서 비교하고 방문 사은품 100% 증정과 계약 혜택을 받아보세요.`;
@@ -95,10 +98,12 @@ export function pageMetadata({ title, description, path, ogTitle, ogDescription 
 
 /* ---------- JSON-LD ---------- */
 
+// Operator details as printed in the footer.
 const ORGANIZATION = {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
+    legalName: '(주)반하다컨설팅',
     alternateName: 'JEJU WEDDING FAIR',
     telephone: '+82-10-8827-0696',
     url: SITE_URL,
@@ -148,7 +153,7 @@ function fairEvent(content: SiteContent, today: { year: number; month: number })
         '@id': `${SITE_URL}/#event`,
         name: SITE_NAME,
         alternateName: SITE_ALT_NAMES,
-        description: homeDescription(content),
+        description: eventDescription(content),
         url: SITE_URL,
         ...dates,
         eventStatus: 'https://schema.org/EventScheduled',
@@ -160,6 +165,7 @@ function fairEvent(content: SiteContent, today: { year: number; month: number })
             address: {
                 '@type': 'PostalAddress',
                 streetAddress: [location.address1, location.address2].filter(Boolean).join(' '),
+                addressLocality: '제주시',
                 addressRegion: '제주특별자치도',
                 addressCountry: 'KR',
             },
@@ -177,6 +183,8 @@ function fairEvent(content: SiteContent, today: { year: number; month: number })
     };
 }
 
+// One page, so no BreadcrumbList: Organization → WebSite → WebPage (about the Event), plus the FAQ
+// shown on the page.
 export function homeJsonLd(content: SiteContent, today: { year: number; month: number }) {
     const event = fairEvent(content, today);
     return {
@@ -188,14 +196,27 @@ export function homeJsonLd(content: SiteContent, today: { year: number; month: n
                 '@id': `${SITE_URL}/#website`,
                 name: SITE_NAME,
                 alternateName: SITE_ALT_NAMES,
-                description: homeDescription(content),
+                description: HOME_DESCRIPTION,
                 url: SITE_URL,
                 inLanguage: 'ko-KR',
                 publisher: { '@id': `${SITE_URL}/#organization` },
             },
+            {
+                '@type': 'WebPage',
+                '@id': `${SITE_URL}/#webpage`,
+                url: SITE_URL,
+                name: HOME_TITLE,
+                description: HOME_DESCRIPTION,
+                inLanguage: 'ko-KR',
+                isPartOf: { '@id': `${SITE_URL}/#website` },
+                primaryImageOfPage: { '@type': 'ImageObject', url: fairImage(content) },
+                ...(event ? { about: { '@id': `${SITE_URL}/#event` } } : {}),
+            },
             ...(event ? [event] : []),
             {
                 '@type': 'FAQPage',
+                '@id': `${SITE_URL}/#faq`,
+                isPartOf: { '@id': `${SITE_URL}/#webpage` },
                 mainEntity: faqs(content).map((f) => ({
                     '@type': 'Question',
                     name: f.q,

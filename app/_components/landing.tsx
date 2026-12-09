@@ -76,13 +76,20 @@ export async function Landing() {
     return (
         <ReservationProvider>
             <div className="min-h-screen bg-cream">
+                {/* Keyboard and screen-reader users can jump past the ticker and header. */}
+                <a
+                    href="#main"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+                >
+                    본문 바로가기
+                </a>
                 {ticker.enabled && <Ticker items={ticker.entries.map(tickerText)} />}
 
                 <SiteHeader brand={event.brand} />
 
                 <JsonLd data={homeJsonLd(content, today)} />
 
-                <main>
+                <main id="main">
                     {/* Hero */}
                     <section
                         id="top"
@@ -96,7 +103,7 @@ export async function Landing() {
                                 )}
                                 <h1 className="m-0 text-[clamp(38px,5.6vw,68px)] leading-[1.08] font-bold tracking-[-.025em]">
                                     {/* `eyebrow` is the title's first line, e.g. "27~28년 최대규모". */}
-                                    {event.eyebrow && <span className="block break-keep">{event.eyebrow}</span>}
+                                    {event.eyebrow && <span className="block break-keep">{event.eyebrow} </span>}
                                     <span className="block">
                                         <span className="text-primary-dark">{event.titleAccent}</span> {event.titleRest}
                                     </span>
