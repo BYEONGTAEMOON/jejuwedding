@@ -113,9 +113,10 @@ export function BenefitsSection({ title }: { title: React.ReactNode }) {
                     {BENEFITS.map((b, i) => (
                         <div
                             key={b.title}
-                            className="grid grid-cols-[104px_minmax(0,1fr)] items-start gap-x-4 border-b border-line py-6 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center sm:gap-x-10 sm:py-8"
+                            className="grid grid-cols-[minmax(0,1fr)_104px] items-start gap-x-4 border-b border-line py-6 sm:grid-cols-[minmax(0,1fr)_220px] sm:items-center sm:gap-x-10 sm:py-8"
                         >
-                            <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-parchment">
+                            {/* Photo on the right; the text comes first in reading order. */}
+                            <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-[2px] bg-parchment">
                                 <Image
                                     src={b.image}
                                     alt={`${b.value} 혜택`}
@@ -124,7 +125,7 @@ export function BenefitsSection({ title }: { title: React.ReactNode }) {
                                     className="object-cover"
                                 />
                             </div>
-                            <div className="flex flex-col gap-1.5 sm:gap-2.5">
+                            <div className="order-1 flex flex-col gap-1.5 sm:gap-2.5">
                                 <div className="flex items-baseline gap-2.5">
                                     <span className="text-sm text-gold">{String(i + 1).padStart(2, '0')}</span>
                                     <span className="text-[22px] leading-tight font-bold text-primary-dark sm:text-[28px]">
