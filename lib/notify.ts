@@ -1,6 +1,7 @@
 import 'server-only';
 import { regionLabel } from './regions';
 import { formatKst } from './reservations';
+import { SITE_URL } from './seo';
 import type { NewReservation } from './reservations-db';
 
 // Emails the operator about each new reservation through Resend (https://resend.com).
@@ -22,8 +23,8 @@ export async function notifyNewReservation(r: NewReservation): Promise<NotifyRes
     }
 
     const region = regionLabel(r.region);
-    // Vercel sets this to the production domain when system environment variables are exposed.
-    const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    // Link back to the admin on the canonical domain (none from a local dev server).
+    const adminUrl = SITE_URL.startsWith('https://') ? `${SITE_URL}/admin/reservations` : null;
     const rows: [string, string][] = [
         ['지역', region],
         ['이름', r.name],
@@ -45,7 +46,7 @@ export async function notifyNewReservation(r: NewReservation): Promise<NotifyRes
         )
         .join('')}
   </table>
-  ${host ? `<p style="margin-top:20px"><a href="https://${host}/admin/reservations">관리자에서 신청 명단 보기</a></p>` : ''}
+  ${adminUrl ? `<p style="margin-top:20px"><a href="${adminUrl}">관리자에서 신청 명단 보기</a></p>` : ''}
 </div>`;
 
     try {
