@@ -190,12 +190,21 @@ export async function Landing() {
                                     무료 참가신청하기
                                 </a>
                             </div>
-                            <div className="flex flex-col items-center gap-2 rounded bg-petal px-6 py-10 text-center text-petal-ink">
+                            <div className="flex flex-col items-center gap-2 rounded bg-petal px-6 pt-8 pb-9 text-center text-petal-ink">
                                 <span className="text-[13px] font-semibold tracking-[.2em] text-petal-body">방문 고객 전원</span>
-                                <h3 className="m-0 text-[clamp(28px,3.4vw,38px)] leading-tight font-bold break-keep">
+                                <div className="relative my-3 h-[clamp(180px,22vw,240px)] w-full">
+                                    <Image
+                                        src={VISIT_GIFT.image}
+                                        alt={VISIT_GIFT.alt}
+                                        fill
+                                        sizes="200px"
+                                        className="object-contain drop-shadow-[0_14px_18px_rgba(87,33,31,.18)]"
+                                    />
+                                </div>
+                                <h3 className="m-0 text-[clamp(26px,3vw,34px)] leading-tight font-bold break-keep">
                                     {VISIT_GIFT.name}
                                 </h3>
-                                <span className="text-[17px] font-semibold text-primary-dark">{VISIT_GIFT.value}</span>
+                                <span className="text-[17px] font-semibold text-primary-dark">({VISIT_GIFT.value})</span>
                             </div>
                         </div>
 
@@ -205,14 +214,25 @@ export async function Landing() {
                             </SectionHead>
                             <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:grid-cols-4">
                                 {GIFT_TIERS.map((t) => (
-                                    <li
-                                        key={t.count}
-                                        className="flex flex-col items-center gap-3 border border-line bg-paper px-3 py-8 text-center sm:py-10"
-                                    >
-                                        <span className="rounded-full border border-primary px-3.5 py-1 text-[13px] font-semibold text-primary-dark">
-                                            계약 {t.count}
-                                        </span>
-                                        <h3 className="m-0 text-[clamp(17px,2vw,22px)] leading-snug font-bold break-keep">{t.gift}</h3>
+                                    <li key={t.count} className="flex flex-col border border-line bg-paper">
+                                        {/* The photos sit on the same light grey as their own background. */}
+                                        <div className="relative aspect-[4/3] bg-[#f8f8f8]">
+                                            <Image
+                                                src={t.image}
+                                                alt={t.alt}
+                                                fill
+                                                sizes="(max-width: 1024px) 50vw, 280px"
+                                                className="object-cover"
+                                            />
+                                        </div>
+                                        <div className="flex flex-1 flex-col items-center gap-2.5 px-3 py-6 text-center sm:py-7">
+                                            <span className="rounded-full border border-primary px-3.5 py-1 text-[13px] font-semibold text-primary-dark">
+                                                {t.count} 계약 시
+                                            </span>
+                                            <h3 className="m-0 text-[clamp(16px,2vw,21px)] leading-snug font-bold break-keep">
+                                                {t.gift}
+                                            </h3>
+                                        </div>
                                     </li>
                                 ))}
                             </ul>

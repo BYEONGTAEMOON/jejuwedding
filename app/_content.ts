@@ -31,15 +31,20 @@ export const WHY = [
     },
 ];
 
-// Every visitor gets this.
-export const VISIT_GIFT = { name: '더세라 썬크림', value: '4만원 상당' };
+// Every visitor gets this. The photo is a transparent cut-out.
+export const VISIT_GIFT = {
+    name: '더세라 썬크림',
+    value: '4만원 상당',
+    image: '/assets/gifts/thesera-suncream.png',
+    alt: '더세라 퍼펙트 썬스크린 튜브',
+};
 
 // "인기 선물 사은품 축제": gifts by the number of contracts signed at the fair.
 export const GIFT_TIERS = [
-    { count: '2개', gift: '스타벅스 5만원 증정' },
-    { count: '3개', gift: '상품권 10만원 증정' },
-    { count: '4개', gift: '기프트카드 15만원 증정' },
-    { count: '6개', gift: '현금 50만원 페이백' },
+    { count: '2개', gift: '스타벅스 5만원 증정', image: '/assets/gifts/starbucks.jpg', alt: '스타벅스 로고' },
+    { count: '3개', gift: '상품권 10만원 증정', image: '/assets/gifts/shinsegae.jpg', alt: '신세계 상품권 로고' },
+    { count: '4개', gift: '기프트카드 15만원 증정', image: '/assets/gifts/outback.jpg', alt: '아웃백 스테이크하우스 로고' },
+    { count: '6개', gift: '현금 50만원 페이백', image: '/assets/gifts/cash.jpg', alt: '오만원권 지폐 묶음' },
 ];
 
 export const PREMIUM_LIST = '드레스 · 스튜디오 · 메이크업 · 웨딩홀 · 허니문 · 예물 · 예복 · 한복 · 에스테틱';
