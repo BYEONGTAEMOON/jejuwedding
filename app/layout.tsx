@@ -17,8 +17,8 @@ export const metadata: Metadata = {
         other: {
             // Naver Search Advisor ownership check for https://jejuwedding.app.
             'naver-site-verification': '6ca8a9b51c6bbba599e7c19f903d0fed212959fa',
-            // Meta Business domain verification (the code is per business account, not per domain).
-            'facebook-domain-verification': 'rm209f2v0nab67d7oq379mejtduxdt',
+            // Meta Business domain verification for jejuwedding.app.
+            'facebook-domain-verification': 'uh3bm4vvnlki615l2k2td3j1srlxb4',
         },
     },
 };
