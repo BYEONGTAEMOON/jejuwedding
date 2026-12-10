@@ -174,23 +174,48 @@ export async function Landing() {
 
                     <BenefitsSection title="신랑 · 신부님만을 위한 프리미엄 혜택" />
 
-                    {/* Gifts */}
-                    <section id="gift" className="mx-auto max-w-[1200px] px-6 py-24">
-                        <SectionHead eyebrow="GIFT FESTIVAL" title="방문만 해도 선물 100% 증정">
-                            박람회에 방문하신 예비신랑신부님 모두에게 {VISIT_GIFT.name}({VISIT_GIFT.value})을 드리고, 현장 계약
-                            개수에 따라 사은품을 더 드립니다.
-                        </SectionHead>
-                        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4">
-                            <div className="flex flex-col gap-2 border border-primary bg-paper p-6">
-                                <div className="text-4xl font-bold text-primary">방문</div>
-                                <h3 className="m-0 mt-2 text-lg leading-[1.4] font-bold break-keep">{VISIT_GIFT.name}</h3>
-                                <div className="text-sm leading-[1.6] break-keep text-muted">
-                                    {VISIT_GIFT.value} · 방문 고객 100% 증정
-                                </div>
+                    {/* Gifts: the visit gift on its own, then the contract tiers as a separate block. */}
+                    <section id="gift" className="mx-auto flex max-w-[1200px] flex-col gap-20 px-6 py-24">
+                        <div className="grid items-center gap-8 border border-line bg-paper p-[clamp(24px,5vw,56px)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-12">
+                            <div className="flex flex-col gap-4">
+                                <Eyebrow>VISIT GIFT</Eyebrow>
+                                <SectionTitle>방문만 해도 선물 100% 증정</SectionTitle>
+                                <p className="m-0 text-[15px] leading-[1.7] break-keep text-muted">
+                                    제주웨딩박람회에 방문하신 예비신랑신부님 모두에게 드립니다.
+                                </p>
+                                <a
+                                    href="#rsvp"
+                                    className="mt-2 self-start rounded bg-primary px-7 py-4 text-base font-semibold text-white hover:bg-primary-dark hover:text-white"
+                                >
+                                    무료 참가신청하기
+                                </a>
                             </div>
-                            {GIFT_TIERS.map((t) => (
-                                <NumberCard key={t.count} mark={t.count} title={t.gift} desc={`현장 계약 ${t.count} 시`} />
-                            ))}
+                            <div className="flex flex-col items-center gap-2 rounded bg-petal px-6 py-10 text-center text-petal-ink">
+                                <span className="text-[13px] font-semibold tracking-[.2em] text-petal-body">방문 고객 전원</span>
+                                <h3 className="m-0 text-[clamp(28px,3.4vw,38px)] leading-tight font-bold break-keep">
+                                    {VISIT_GIFT.name}
+                                </h3>
+                                <span className="text-[17px] font-semibold text-primary-dark">{VISIT_GIFT.value}</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <SectionHead eyebrow="CONTRACT GIFT" title="인기 선물 사은품 축제">
+                                박람회 현장에서 계약하신 개수에 따라 사은품을 드립니다.
+                            </SectionHead>
+                            <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:grid-cols-4">
+                                {GIFT_TIERS.map((t) => (
+                                    <li
+                                        key={t.count}
+                                        className="flex flex-col items-center gap-3 border border-line bg-paper px-3 py-8 text-center sm:py-10"
+                                    >
+                                        <span className="rounded-full border border-primary px-3.5 py-1 text-[13px] font-semibold text-primary-dark">
+                                            계약 {t.count}
+                                        </span>
+                                        <h3 className="m-0 text-[clamp(17px,2vw,22px)] leading-snug font-bold break-keep">{t.gift}</h3>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     </section>
 
